@@ -91,6 +91,8 @@ export function SourceSidebar({
   }
 
   const selectedDuration = Math.max(0, parsedEnd - parsedStart);
+  const isTrimmed =
+    duration > 0 && (parsedStart > 0.05 || parsedEnd < duration - 0.05);
 
   return (
     <section className="w-full rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]">
@@ -155,7 +157,26 @@ export function SourceSidebar({
                 playsInline
                 preload="metadata"
                 onLoadedMetadata={onVideoLoadedMetadata}
-                onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                onPlay={(e) => {
+                  const v = e.currentTarget;
+                  if (
+                    isTrimmed &&
+                    (v.currentTime < parsedStart - 0.05 ||
+                      v.currentTime >= parsedEnd - 0.05)
+                  ) {
+                    v.currentTime = parsedStart;
+                  }
+                }}
+                onTimeUpdate={(e) => {
+                  const v = e.currentTarget;
+                  if (!v.paused && isTrimmed && v.currentTime >= parsedEnd) {
+                    v.pause();
+                    v.currentTime = parsedEnd;
+                    setCurrentTime(parsedEnd);
+                    return;
+                  }
+                  setCurrentTime(v.currentTime);
+                }}
                 onError={onVideoError}
                 className="h-full w-full object-contain"
               />
@@ -192,6 +213,8 @@ export function SourceSidebar({
                   </span>
                 </div>
                 <TrimRangeSlider
+                  key={videoUrl}
+                  videoUrl={videoUrl}
                   duration={duration}
                   startSec={parsedStart}
                   endSec={parsedEnd}

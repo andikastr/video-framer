@@ -509,6 +509,66 @@ export async function extractFramesFromVideo(
   }
 }
 
+export async function generateFilmstripThumbnails(
+  videoUrl: string,
+  count: number = 10,
+  signal?: AbortSignal,
+  onThumbnail?: (index: number, dataUrl: string) => void
+): Promise<string[]> {
+  const video = document.createElement('video');
+  video.muted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  video.src = videoUrl;
+
+  const results: string[] = [];
+
+  try {
+    await waitForVideoReady(video);
+
+    const width = video.videoWidth;
+    const height = video.videoHeight;
+    const duration = Number.isFinite(video.duration) ? video.duration : 0;
+    if (width <= 0 || height <= 0 || duration <= 0 || count <= 0) {
+      return results;
+    }
+
+    const thumbW = 160;
+    const thumbH = Math.max(1, Math.round(thumbW * (height / width)));
+    const canvas = document.createElement('canvas');
+    canvas.width = thumbW;
+    canvas.height = thumbH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return results;
+
+    const maxSeekable = Math.max(0, duration - 0.01);
+
+    for (let i = 0; i < count; i++) {
+      if (signal?.aborted) break;
+      const targetSec = Math.min(maxSeekable, ((i + 0.5) / count) * duration);
+      await seekVideo(video, targetSec, signal);
+      if (signal?.aborted) break;
+
+      ctx.drawImage(video, 0, 0, thumbW, thumbH);
+      const dataUrl = canvas.toDataURL('image/jpeg', 0.6);
+      results.push(dataUrl);
+      onThumbnail?.(i, dataUrl);
+
+      await new Promise((r) => setTimeout(r, 0));
+    }
+
+    return results;
+  } catch (err) {
+    if (err instanceof DOMException && err.name === 'AbortError') {
+      return results;
+    }
+    return results;
+  } finally {
+    video.removeAttribute('src');
+    video.load();
+  }
+}
+
 export async function captureManualFrame(
   video: HTMLVideoElement,
   nextIndex: number
