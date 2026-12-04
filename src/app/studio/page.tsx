@@ -384,7 +384,7 @@ export default function StudioPage() {
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3 py-1.5 text-xs font-medium text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)] transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">{t.studio.backHome}</span>

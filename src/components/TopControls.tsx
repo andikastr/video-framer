@@ -10,14 +10,14 @@ export function TopControls({ compact = false }: { compact?: boolean }) {
   return (
     <div className="flex items-center gap-2">
       <div
-        className="inline-flex items-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs font-mono-code"
+        className="inline-flex items-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0.5 text-xs font-mono-code"
         role="group"
         aria-label="Language toggle"
       >
         <button
           type="button"
           onClick={() => setLocale('id')}
-          className={`rounded-full px-2 py-1 transition-colors ${
+          className={`rounded-md px-2 py-1 transition-colors ${
             locale === 'id'
               ? 'bg-[var(--accent-primary)] text-[var(--accent-ink)] font-semibold'
               : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -28,7 +28,7 @@ export function TopControls({ compact = false }: { compact?: boolean }) {
         <button
           type="button"
           onClick={() => setLocale('en')}
-          className={`rounded-full px-2 py-1 transition-colors ${
+          className={`rounded-md px-2 py-1 transition-colors ${
             locale === 'en'
               ? 'bg-[var(--accent-primary)] text-[var(--accent-ink)] font-semibold'
               : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -43,7 +43,7 @@ export function TopControls({ compact = false }: { compact?: boolean }) {
         onClick={toggleTheme}
         aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
         title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
-        className={`inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors ${
+        className={`inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors ${
           compact ? 'p-2' : 'px-3 py-1.5 text-xs font-medium'
         }`}
       >

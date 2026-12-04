@@ -61,7 +61,7 @@ export function SequenceExportRail({
           <h2 className="font-display text-sm font-bold text-[var(--text-primary)]">
             {t.studio.toolbar.queueTitle}
           </h2>
-          <span className="rounded-full bg-[var(--accent-primary)]/15 px-2 py-0.5 font-mono-code text-xs font-bold text-[var(--accent-primary)]">
+          <span className="rounded-md bg-[var(--accent-primary)]/15 px-2 py-0.5 font-mono-code text-xs font-bold text-[var(--accent-primary)]">
             {selectedFrames.length}
           </span>
         </div>

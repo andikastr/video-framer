@@ -71,11 +71,11 @@ export function VideoDropzone({
           {t.studio.dropzone.subtitle}
         </p>
 
-        <span className="mt-6 inline-flex items-center gap-2 rounded-full bg-[var(--accent-primary)] px-6 py-2.5 text-sm font-bold text-[var(--accent-ink)] group-hover:bg-[var(--accent-hover)] transition-colors">
+        <span className="mt-6 inline-flex items-center gap-2 rounded-lg bg-[var(--accent-primary)] px-6 py-2.5 text-sm font-bold text-[var(--accent-ink)] group-hover:bg-[var(--accent-hover)] transition-colors">
           {t.studio.dropzone.browse}
         </span>
 
-        <div className="mt-8 inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-1.5 text-xs text-[var(--text-muted)]">
+        <div className="mt-6 inline-flex items-center gap-2 text-xs text-[var(--text-muted)]">
           <ShieldCheck className="h-3.5 w-3.5 text-emerald-500 shrink-0" />
           <span>{t.studio.dropzone.privacy}</span>
         </div>

@@ -333,7 +333,7 @@ export function LightboxModal({
               type="button"
               onClick={() => navigateTo(currentIdx - 1)}
               aria-label={t.studio.lightbox.prev}
-              className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/20 bg-black/70 p-2.5 text-white hover:bg-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
+              className="absolute left-3 top-1/2 z-20 -translate-y-1/2 rounded-lg border border-white/20 bg-black/70 p-2.5 text-white hover:bg-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
             >
               <ChevronLeft className="h-5 w-5" />
             </button>
@@ -343,7 +343,7 @@ export function LightboxModal({
               type="button"
               onClick={() => navigateTo(currentIdx + 1)}
               aria-label={t.studio.lightbox.next}
-              className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-full border border-white/20 bg-black/70 p-2.5 text-white hover:bg-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
+              className="absolute right-3 top-1/2 z-20 -translate-y-1/2 rounded-lg border border-white/20 bg-black/70 p-2.5 text-white hover:bg-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors"
             >
               <ChevronRight className="h-5 w-5" />
             </button>
@@ -459,7 +459,7 @@ export function LightboxModal({
                 className="absolute top-0 bottom-0 z-20 -translate-x-1/2 flex w-6 cursor-ew-resize items-center justify-center"
               >
                 <div className="h-full w-0.5 bg-[var(--accent-primary)] shadow-lg" />
-                <div className="absolute flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-[var(--accent-primary)] text-[var(--accent-ink)] shadow-xl">
+                <div className="absolute flex h-8 w-8 items-center justify-center rounded-lg border-2 border-white bg-[var(--accent-primary)] text-[var(--accent-ink)] shadow-xl">
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                 </div>
               </div>
@@ -499,7 +499,7 @@ export function LightboxModal({
 
           {/* Subtle Zoom Indicator Pill */}
           {compare === 'off' && scale > 1 && (
-            <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-full border border-white/15 bg-black/80 px-3 py-1 font-mono-code text-[11px] text-white">
+            <div className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-2 rounded-md border border-white/15 bg-black/80 px-3 py-1 font-mono-code text-[11px] text-white">
               <ZoomIn className="h-3 w-3 text-[var(--accent-primary)]" />
               <span>{zoom}%</span>
               <button
