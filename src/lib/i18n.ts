@@ -213,14 +213,38 @@ export const MESSAGES = {
         toggleQueue: 'Panel Urutan',
       },
       dropzone: {
+        intakeEyebrow: 'MULAI SESI EKSTRAKSI',
         title: 'Tarik & lepas file video di sini',
+        dropActiveTitle: 'Lepaskan video untuk memuat ke Studio',
         subtitle:
-          'atau klik untuk memilih file dari perangkat Anda (MP4, WebM, MOV)',
+          'atau klik untuk memilih file dari perangkat Anda',
+        formatsLabel: 'Format didukung',
+        formatsValue: 'MP4, WebM, MOV (H.264)',
         privacy:
           '100% diproses lokal di browser. Video tidak pernah diunggah ke server.',
         browse: 'Pilih File Video',
         unsupported:
           'Format file tidak didukung atau browser tidak dapat memutar codec video ini.',
+        workflowTitle: 'Alur di dalam Studio',
+        steps: [
+          {
+            num: '01',
+            title: 'Trim & Ekstrak',
+            desc: 'Potong rentang video dengan filmstrip thumbnail dan saring frame duplikat otomatis.',
+          },
+          {
+            num: '02',
+            title: 'Pilih & Urutkan',
+            desc: 'Klik frame untuk mengunci urutan #1, #2, #3, geser ulang, atau periksa di zoom fullscreen.',
+          },
+          {
+            num: '03',
+            title: 'Export Siap Pakai',
+            desc: 'Unduh paket PNG terurut (.ZIP), tabel Excel gambar besar (.XLSX), atau dokumen Word A4 (.DOCX).',
+          },
+        ],
+        defaultsTitle: 'Pengaturan Awal',
+        defaultsValue: '2 fps · Medium · Lossless PNG',
       },
       player: {
         changeVideo: 'Ganti Video',
@@ -562,13 +586,37 @@ export const MESSAGES = {
         toggleQueue: 'Sequence Panel',
       },
       dropzone: {
+        intakeEyebrow: 'NEW EXTRACTION SESSION',
         title: 'Drag & drop your video file here',
-        subtitle: 'or click to browse from your device (MP4, WebM, MOV)',
+        dropActiveTitle: 'Release to load video into Studio',
+        subtitle: 'or click to browse from your device',
+        formatsLabel: 'Supported',
+        formatsValue: 'MP4, WebM, MOV (H.264)',
         privacy:
           '100% processed locally in your browser. Videos are never uploaded.',
         browse: 'Choose Video File',
         unsupported:
           'Unsupported file format or your browser cannot decode this video codec.',
+        workflowTitle: 'Inside the Studio',
+        steps: [
+          {
+            num: '01',
+            title: 'Trim & Extract',
+            desc: 'Trim with the thumbnail filmstrip and automatically skip duplicate frames.',
+          },
+          {
+            num: '02',
+            title: 'Curate & Sequence',
+            desc: 'Click frames to lock #1, #2, #3 order, drag to reorder, or inspect in fullscreen zoom.',
+          },
+          {
+            num: '03',
+            title: 'Export Ready Files',
+            desc: 'Download ordered PNGs (.ZIP), a large-image 3-column Excel sheet (.XLSX), or full-width A4 Word (.DOCX).',
+          },
+        ],
+        defaultsTitle: 'Default Preset',
+        defaultsValue: '2 fps · Medium · Lossless PNG',
       },
       player: {
         changeVideo: 'Change Video',
