@@ -83,13 +83,13 @@ export function BentoCapabilities() {
               </div>
               <div className="flex flex-wrap gap-1.5 font-mono-code text-[11px]">
                 <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[var(--text-muted)]">
-                  LOW 2% / 18%
+                  Low
                 </span>
                 <span className="rounded-md border border-[var(--accent-primary)] bg-[var(--accent-primary)]/12 px-2.5 py-1 font-bold text-[var(--accent-primary)]">
-                  MED 0.6% / 7%
+                  Medium
                 </span>
                 <span className="rounded-md border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-2.5 py-1 text-[var(--text-muted)]">
-                  HIGH 0.25% / 3.5%
+                  High
                 </span>
               </div>
             </div>
@@ -163,7 +163,7 @@ export function BentoCapabilities() {
               </p>
             </div>
             <div className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 font-mono-code text-[11px] text-[var(--text-muted)]">
-              00:08.4 → <span className="text-[var(--accent-primary)]">SNAP PNG</span>
+              Zoom 200% · Compare · Capture
             </div>
           </motion.div>
 
@@ -191,10 +191,13 @@ export function BentoCapabilities() {
             </div>
             <div className="flex gap-2 font-mono-code text-[11px]">
               <span className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-primary)]">
-                XLSX 760px
+                .ZIP
               </span>
               <span className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-primary)]">
-                DOCX A4
+                .XLSX
+              </span>
+              <span className="rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-2.5 py-1 text-[var(--text-primary)]">
+                .DOCX
               </span>
             </div>
           </motion.div>

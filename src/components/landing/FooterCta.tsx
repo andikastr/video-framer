@@ -40,7 +40,7 @@ export function FooterCta() {
           <div className="mt-8 flex justify-center">
             <Link
               href="/studio"
-              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[var(--accent-primary)] px-8 py-4 text-sm font-bold text-[var(--accent-ink)] shadow-lg shadow-[var(--accent-primary)]/25 hover:bg-[var(--accent-hover)] transition-colors"
+              className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-[var(--accent-primary)] px-8 py-4 text-sm font-bold text-[var(--accent-ink)] shadow-lg shadow-[var(--accent-primary)]/25 hover:bg-[var(--accent-hover)] transition-colors"
             >
               <span>{t.landing.cta.button}</span>
               <span className="relative flex h-4 w-4 items-center justify-center overflow-hidden">
@@ -69,7 +69,7 @@ export function FooterCta() {
             <TopControls />
             <Link
               href="/studio"
-              className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
             >
               <span>{t.landing.footer.studioLink}</span>
               <ArrowRight className="h-3.5 w-3.5" />

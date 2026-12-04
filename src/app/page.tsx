@@ -57,7 +57,7 @@ export default function LandingPage() {
               <TopControls compact />
               <Link
                 href="/studio"
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--accent-primary)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition-colors"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-bold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)] transition-colors"
               >
                 <span>{t.nav.openStudio}</span>
                 <ArrowRight className="h-3.5 w-3.5" />

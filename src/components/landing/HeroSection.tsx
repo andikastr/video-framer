@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from 'framer-motion';
-import { ArrowDown, ArrowRight, Check, Layers } from 'lucide-react';
+import { ArrowDown, ArrowRight, Check } from 'lucide-react';
 import { useLocale } from '@/components/Providers';
 
 const FILMSTRIP_TOP = [
@@ -90,16 +90,6 @@ export function HeroSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12">
           {/* Left: Kinetic Masked Headline & CTA */}
           <div className="lg:col-span-7 flex flex-col items-start gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
-              className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3.5 py-1.5 font-mono-code text-[11px] font-medium uppercase tracking-[0.18em] text-[var(--accent-primary)] shadow-xs"
-            >
-              <Layers className="h-3.5 w-3.5" />
-              <span>{t.landing.hero.eyebrow}</span>
-            </motion.div>
-
             <h1 className="font-display text-4xl sm:text-6xl lg:text-[64px] font-extrabold tracking-tight text-[var(--text-primary)] leading-[1.02]">
               {t.landing.hero.headlineLines.map((line, i) => (
                 <span key={line} className="block overflow-hidden pb-1">
@@ -144,7 +134,7 @@ export function HeroSection() {
             >
               <Link
                 href="/studio"
-                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-full bg-[var(--accent-primary)] px-7 py-3.5 text-sm font-bold text-[var(--accent-ink)] shadow-lg shadow-[var(--accent-primary)]/25 hover:bg-[var(--accent-hover)] transition-colors"
+                className="group relative inline-flex items-center gap-2.5 overflow-hidden rounded-lg bg-[var(--accent-primary)] px-7 py-3.5 text-sm font-bold text-[var(--accent-ink)] shadow-lg shadow-[var(--accent-primary)]/25 hover:bg-[var(--accent-hover)] transition-colors"
               >
                 <span>{t.landing.hero.ctaPrimary}</span>
                 <span className="relative flex h-4 w-4 items-center justify-center overflow-hidden">
@@ -155,7 +145,7 @@ export function HeroSection() {
 
               <a
                 href="#optical-lab"
-                className="inline-flex items-center gap-2 rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-3.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
+                className="inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-6 py-3.5 text-sm font-semibold text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors"
               >
                 <span>{t.landing.hero.ctaSecondary}</span>
               </a>
@@ -204,7 +194,7 @@ export function HeroSection() {
                   <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/80" />
                 </div>
                 <span className="font-mono-code text-[11px] text-[var(--text-muted)]">
-                  CONTACT SHEET · 4 SELECTED
+                  {t.landing.hero.mockupHeader}
                 </span>
               </div>
 
@@ -262,10 +252,7 @@ export function HeroSection() {
               <div className="mt-4 flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-subtle)]/70 px-3.5 py-2.5 font-mono-code text-[11px]">
                 <span className="flex items-center gap-1.5 text-[var(--text-primary)]">
                   <Check className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                  <span>01_00-02.0.png → .xlsx / .docx</span>
-                </span>
-                <span className="text-[var(--accent-primary)] font-semibold">
-                  READY
+                  <span>{t.landing.hero.mockupFooter}</span>
                 </span>
               </div>
             </motion.div>

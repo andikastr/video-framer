@@ -77,17 +77,24 @@ export function InteractiveStage() {
       className="relative border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-5 py-20 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
-          <div>
-            <p className="font-mono-code text-xs uppercase tracking-[0.22em] text-[var(--accent-primary)]">
-              {t.landing.stage.eyebrow}
-            </p>
-            <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] max-w-2xl">
-              {t.landing.stage.title}
-            </h2>
-          </div>
+        <div className="mb-8">
+          <p className="font-mono-code text-xs uppercase tracking-[0.22em] text-[var(--accent-primary)]">
+            {t.landing.stage.eyebrow}
+          </p>
+          <h2 className="mt-2 font-display text-3xl sm:text-4xl font-bold tracking-tight text-[var(--text-primary)] max-w-2xl">
+            {t.landing.stage.title}
+          </h2>
+        </div>
 
-          <div className="inline-flex flex-wrap gap-1 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-1.5 shadow-xs">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          className="overflow-hidden rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] shadow-sm"
+        >
+          {/* Integrated Single-Row Workbench Tab Bar */}
+          <div className="flex items-center gap-1.5 overflow-x-auto border-b border-[var(--border-subtle)] bg-[var(--bg-canvas)]/60 p-2 sm:px-4">
             {t.landing.stage.tabs.map((tab) => {
               const active = activeTab === tab.id;
               return (
@@ -95,7 +102,7 @@ export function InteractiveStage() {
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id as TabId)}
-                  className={`relative rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
+                  className={`relative shrink-0 whitespace-nowrap rounded-md px-4 py-2 text-xs sm:text-sm font-semibold transition-colors ${
                     active
                       ? 'text-[var(--accent-ink)]'
                       : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
@@ -105,7 +112,7 @@ export function InteractiveStage() {
                     <motion.span
                       layoutId="vf-lab-pill"
                       transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-[var(--accent-primary)]"
+                      className="absolute inset-0 rounded-md bg-[var(--accent-primary)]"
                     />
                   )}
                   <span className="relative z-10">{tab.label}</span>
@@ -113,15 +120,8 @@ export function InteractiveStage() {
               );
             })}
           </div>
-        </div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
-          className="rounded-3xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6 sm:p-8 shadow-sm"
-        >
+          <div className="p-6 sm:p-8">
           {activeTab === 'diff' && (
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-7 flex flex-col gap-3">
@@ -180,16 +180,16 @@ export function InteractiveStage() {
                 <div className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-3.5 py-2 font-mono-code text-[11px] text-[var(--text-muted)]">
                   <span>
                     {hoveredRow !== null
-                      ? `TILE (R${hoveredRow}, C${hoveredCol}) · ${
+                      ? `(${hoveredRow}, ${hoveredCol}) · ${
                           hoveredHit
-                            ? scenario === 'page'
-                              ? '92.0%'
-                              : '9.4%'
-                            : '0.0%'
+                            ? t.landing.stage.regionChanged
+                            : t.landing.stage.regionStatic
                         }`
                       : t.landing.stage.tileHoverHint}
                   </span>
-                  <span className="text-[var(--accent-primary)]">64 CELLS</span>
+                  <span className="text-[var(--accent-primary)]">
+                    {t.landing.stage.zonesLabel}
+                  </span>
                 </div>
               </div>
 
@@ -283,10 +283,10 @@ export function InteractiveStage() {
                   </div>
                   <div className="col-span-2 pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
                     <span className="font-mono-code text-xs text-[var(--text-muted)]">
-                      RESULT:
+                      {t.landing.stage.resultLabel}:
                     </span>
                     <span
-                      className={`rounded-full px-3 py-1 font-mono-code text-xs font-bold ${
+                      className={`rounded-md px-2.5 py-1 font-mono-code text-xs font-bold ${
                         isKept
                           ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
                           : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30'
@@ -456,6 +456,7 @@ export function InteractiveStage() {
               </div>
             </div>
           )}
+          </div>
         </motion.div>
       </div>
     </section>

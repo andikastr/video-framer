@@ -119,7 +119,7 @@ export function ScrollScrubReel() {
                       type="button"
                       onClick={() => jumpToKeyframe(idx)}
                       style={{ left: `${posPct}%` }}
-                      className={`absolute -translate-x-1/2 flex items-center gap-1 rounded-full border px-2.5 py-1 font-mono-code text-[10px] font-bold transition-all ${
+                      className={`absolute -translate-x-1/2 flex items-center gap-1 rounded-md border px-2.5 py-1 font-mono-code text-[10px] font-bold transition-all ${
                         isCurrent
                           ? 'z-20 scale-110 border-[var(--accent-primary)] bg-[var(--accent-primary)] text-[var(--accent-ink)] shadow-md'
                           : 'z-10 border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-[var(--accent-primary)]'
@@ -151,7 +151,7 @@ export function ScrollScrubReel() {
                     {t.landing.scrub.sourceLabel} · {active.ts}
                   </span>
                   <span
-                    className={`inline-flex items-center gap-1 rounded-full px-3 py-1 font-mono-code text-[11px] font-bold ${
+                    className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 font-mono-code text-[11px] font-bold ${
                       active.status === 'kept'
                         ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30'
                         : 'bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-500/30'
@@ -196,8 +196,10 @@ export function ScrollScrubReel() {
                               {active.title}
                             </div>
                             {activeIdx === 2 && (
-                              <div className="self-end rounded-lg border-2 border-[var(--accent-primary)] bg-[var(--bg-canvas)] px-3 py-2 font-mono-code text-[11px] text-[var(--accent-primary)] shadow-md">
-                                8×8 Tile Trigger (9.4%)
+                              <div className="self-end w-36 rounded-lg border border-[var(--accent-primary)] bg-[var(--bg-canvas)] p-2 shadow-md flex flex-col gap-1.5">
+                                <div className="h-2 w-full rounded bg-[var(--accent-primary)]/25" />
+                                <div className="h-2 w-4/5 rounded bg-[var(--bg-subtle)]" />
+                                <div className="h-2 w-3/4 rounded bg-[var(--bg-subtle)]" />
                               </div>
                             )}
                             {activeIdx === 3 && (
@@ -244,7 +246,7 @@ export function ScrollScrubReel() {
                       </strong>
                     </span>
                     <span className="text-[var(--text-muted)]">
-                      Tile:{' '}
+                      {t.landing.scrub.localLabel}:{' '}
                       <strong className="text-[var(--accent-primary)]">
                         {active.tilePct.toFixed(1)}%
                       </strong>
@@ -289,7 +291,7 @@ export function ScrollScrubReel() {
                               {kf.title}
                             </div>
                             <div className="font-mono-code text-[11px] text-[var(--text-muted)]">
-                              {kf.ts} · Tile {kf.tilePct.toFixed(1)}%
+                              {kf.ts} · {t.landing.scrub.localLabel} {kf.tilePct.toFixed(1)}%
                             </div>
                           </div>
                         </div>
@@ -325,7 +327,7 @@ export function ScrollScrubReel() {
                   {kf.num} · {kf.ts}
                 </span>
                 <span
-                  className={`rounded-full px-2.5 py-0.5 font-mono-code text-[10px] font-bold ${
+                  className={`rounded-md px-2 py-0.5 font-mono-code text-[10px] font-bold ${
                     kf.status === 'kept'
                       ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
                       : 'bg-rose-500/15 text-rose-700 dark:text-rose-400'
