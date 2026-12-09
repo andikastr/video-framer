@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import {
+  AlertTriangle,
   ArrowDown,
   ArrowUp,
   Clock,
@@ -18,13 +19,16 @@ import { ExtractedFrame } from '@/lib/frame-extractor';
 
 interface SequenceExportRailProps {
   selectedFrames: ExtractedFrame[];
+  errorIds: string[];
   captions: Record<string, string>;
+  annotatedUrls: Record<string, string>;
   documentTitle: string;
   setDocumentTitle: (v: string) => void;
   exportingKind: 'zip' | 'xlsx' | 'docx' | null;
   onUpdateCaption: (id: string, value: string) => void;
   onReorder: (fromIndex: number, toIndex: number) => void;
   onRemove: (id: string) => void;
+  onToggleError: (id: string) => void;
   onClearAll: () => void;
   onSortByTimestamp: () => void;
   onZoom: (id: string) => void;
@@ -35,13 +39,16 @@ interface SequenceExportRailProps {
 
 export function SequenceExportRail({
   selectedFrames,
+  errorIds,
   captions,
+  annotatedUrls,
   documentTitle,
   setDocumentTitle,
   exportingKind,
   onUpdateCaption,
   onReorder,
   onRemove,
+  onToggleError,
   onClearAll,
   onSortByTimestamp,
   onZoom,
@@ -103,6 +110,8 @@ export function SequenceExportRail({
         ) : (
           selectedFrames.map((frame, idx) => {
             const isOver = overIdx === idx && dragIdx !== idx;
+            const isError = errorIds.includes(frame.id);
+            const displayUrl = annotatedUrls[frame.id] ?? frame.objectUrl;
             return (
               <div
                 key={frame.id}
@@ -130,6 +139,8 @@ export function SequenceExportRail({
                 className={`flex flex-col gap-2 rounded-xl border bg-[var(--bg-canvas)] p-2.5 transition-all ${
                   isOver
                     ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/30'
+                    : isError
+                    ? 'border-rose-500/70 bg-rose-500/5'
                     : 'border-[var(--border-subtle)]'
                 } ${dragIdx === idx ? 'opacity-55' : ''}`}
               >
@@ -152,15 +163,22 @@ export function SequenceExportRail({
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src={frame.objectUrl}
+                      src={displayUrl}
                       alt={frame.filename}
                       className="h-full w-full object-contain"
                     />
                   </button>
 
                   <div className="min-w-0 flex-1">
-                    <div className="font-mono-code text-[11px] font-semibold text-[var(--text-primary)]">
-                      {frame.timestampDisplay}
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-mono-code text-[11px] font-semibold text-[var(--text-primary)]">
+                        {frame.timestampDisplay}
+                      </span>
+                      {isError && (
+                        <span className="rounded bg-rose-600 px-1.5 py-0.5 font-mono-code text-[9px] font-bold text-white">
+                          {t.studio.card.errorTag}
+                        </span>
+                      )}
                     </div>
                     <div className="truncate font-mono-code text-[10px] text-[var(--text-muted)]">
                       #{frame.index} · {frame.width}×{frame.height}
@@ -168,6 +186,22 @@ export function SequenceExportRail({
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0">
+                    <button
+                      type="button"
+                      title={
+                        isError
+                          ? t.studio.selectedPanel.unmarkError
+                          : t.studio.selectedPanel.markError
+                      }
+                      onClick={() => onToggleError(frame.id)}
+                      className={`rounded border p-1 transition-colors ${
+                        isError
+                          ? 'border-rose-500 bg-rose-600 text-white hover:bg-rose-700'
+                          : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-muted)] hover:border-rose-400 hover:text-rose-500'
+                      }`}
+                    >
+                      <AlertTriangle className="h-3 w-3" />
+                    </button>
                     <button
                       type="button"
                       disabled={idx === 0}

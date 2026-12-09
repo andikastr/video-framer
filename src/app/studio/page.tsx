@@ -36,6 +36,10 @@ import {
   exportToZip,
   triggerBlobDownload,
 } from '@/lib/exporters';
+import {
+  AnnotationShape,
+  renderAnnotatedPngBlob,
+} from '@/lib/annotations';
 
 function stripExtension(name: string): string {
   const idx = name.lastIndexOf('.');
@@ -76,8 +80,15 @@ export default function StudioPage() {
   // Frames & selection
   const [frames, setFrames] = useState<ExtractedFrame[]>([]);
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
+  const [errorIds, setErrorIds] = useState<string[]>([]);
   const [captions, setCaptions] = useState<Record<string, string>>({});
-  const [gridFilter, setGridFilter] = useState<'all' | 'selected'>('all');
+  const [annotationsById, setAnnotationsById] = useState<
+    Record<string, AnnotationShape[]>
+  >({});
+  const [annotatedAssets, setAnnotatedAssets] = useState<
+    Record<string, { blob: Blob; url: string }>
+  >({});
+  const [gridFilter, setGridFilter] = useState<'all' | 'selected' | 'error'>('all');
   const [thumbMinWidth, setThumbMinWidth] = useState<number>(240);
   const [lightboxIdx, setLightboxIdx] = useState<number>(-1);
 
@@ -100,6 +111,15 @@ export default function StudioPage() {
       URL.revokeObjectURL(f.objectUrl);
     }
   }, []);
+
+  const revokeAnnotatedAssets = useCallback(
+    (assets: Record<string, { blob: Blob; url: string }>) => {
+      for (const entry of Object.values(assets)) {
+        URL.revokeObjectURL(entry.url);
+      }
+    },
+    []
+  );
 
   // Warn before closing/reloading tab if extracted frames exist
   useEffect(() => {
@@ -125,6 +145,7 @@ export default function StudioPage() {
 
     if (videoUrl) URL.revokeObjectURL(videoUrl);
     revokeFrames(frames);
+    revokeAnnotatedAssets(annotatedAssets);
 
     const url = URL.createObjectURL(file);
     setVideoFile(file);
@@ -132,7 +153,10 @@ export default function StudioPage() {
     setVideoMeta(null);
     setFrames([]);
     setSelectedIds([]);
+    setErrorIds([]);
     setCaptions({});
+    setAnnotationsById({});
+    setAnnotatedAssets({});
     setGridFilter('all');
     setSidebarOpen(true);
     setQueueOpen(true);
@@ -147,12 +171,16 @@ export default function StudioPage() {
     abortRef.current?.abort();
     if (videoUrl) URL.revokeObjectURL(videoUrl);
     revokeFrames(frames);
+    revokeAnnotatedAssets(annotatedAssets);
     setVideoFile(null);
     setVideoUrl(null);
     setVideoMeta(null);
     setFrames([]);
     setSelectedIds([]);
+    setErrorIds([]);
     setCaptions({});
+    setAnnotationsById({});
+    setAnnotatedAssets({});
     setProgress(null);
     setSummary(null);
     setConfigError(null);
@@ -198,9 +226,13 @@ export default function StudioPage() {
     }
 
     revokeFrames(frames);
+    revokeAnnotatedAssets(annotatedAssets);
     setFrames([]);
     setSelectedIds([]);
+    setErrorIds([]);
     setCaptions({});
+    setAnnotationsById({});
+    setAnnotatedAssets({});
     setGridFilter('all');
     setSummary(null);
     setIsExtracting(true);
@@ -277,11 +309,83 @@ export default function StudioPage() {
     }
   };
 
-  const toggleSelect = useCallback((id: string) => {
-    setSelectedIds((prev) =>
-      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
-    );
-  }, []);
+  const toggleSelect = useCallback(
+    (id: string) => {
+      const isSelected = selectedIds.includes(id);
+      if (isSelected) {
+        setSelectedIds((prev) => prev.filter((x) => x !== id));
+        if (errorIds.includes(id)) {
+          const nextErrors = errorIds.filter((x) => x !== id);
+          setErrorIds(nextErrors);
+          if (nextErrors.length === 0 && gridFilter === 'error') {
+            setGridFilter('all');
+          }
+        }
+      } else {
+        setSelectedIds((prev) => [...prev, id]);
+      }
+    },
+    [errorIds, gridFilter, selectedIds]
+  );
+
+  const toggleError = useCallback(
+    (id: string) => {
+      const exists = errorIds.includes(id);
+      if (!exists) {
+        setErrorIds((prev) => [...prev, id]);
+        if (!selectedIds.includes(id)) {
+          setSelectedIds((prev) => [...prev, id]);
+        }
+      } else {
+        const nextErrors = errorIds.filter((x) => x !== id);
+        setErrorIds(nextErrors);
+        if (nextErrors.length === 0 && gridFilter === 'error') {
+          setGridFilter('all');
+        }
+      }
+    },
+    [errorIds, gridFilter, selectedIds]
+  );
+
+  const handleSaveAnnotations = useCallback(
+    async (frameId: string, shapes: AnnotationShape[]) => {
+      setAnnotationsById((prev) => {
+        if (shapes.length === 0) {
+          const next = { ...prev };
+          delete next[frameId];
+          return next;
+        }
+        return { ...prev, [frameId]: shapes };
+      });
+
+      if (shapes.length === 0) {
+        setAnnotatedAssets((prev) => {
+          const existing = prev[frameId];
+          if (existing) URL.revokeObjectURL(existing.url);
+          const next = { ...prev };
+          delete next[frameId];
+          return next;
+        });
+        return;
+      }
+
+      const targetFrame = frames.find((f) => f.id === frameId);
+      if (!targetFrame) return;
+
+      try {
+        const bakedBlob = await renderAnnotatedPngBlob(targetFrame.blob, shapes);
+        const bakedUrl = URL.createObjectURL(bakedBlob);
+        setAnnotatedAssets((prev) => {
+          const existing = prev[frameId];
+          if (existing) URL.revokeObjectURL(existing.url);
+          return { ...prev, [frameId]: { blob: bakedBlob, url: bakedUrl } };
+        });
+      } catch {
+        // Keep shapes state even if preview baking fails
+      }
+    },
+    [frames]
+  );
 
   const handleSelectAll = () => {
     setSelectedIds(frames.map((f) => f.id));
@@ -289,6 +393,10 @@ export default function StudioPage() {
 
   const handleClearSelection = () => {
     setSelectedIds([]);
+    setErrorIds([]);
+    if (gridFilter === 'error') {
+      setGridFilter('all');
+    }
   };
 
   const handleReorder = (fromIdx: number, toIdx: number) => {
@@ -330,22 +438,36 @@ export default function StudioPage() {
       .filter((f): f is ExtractedFrame => Boolean(f));
   }, [frames, selectedIds]);
 
+  const annotatedUrls = useMemo(() => {
+    const urls: Record<string, string> = {};
+    for (const [id, entry] of Object.entries(annotatedAssets)) {
+      urls[id] = entry.url;
+    }
+    return urls;
+  }, [annotatedAssets]);
+
   const visibleGridFrames = useMemo(() => {
     if (gridFilter === 'selected') {
       const selectedSet = new Set(selectedIds);
       return frames.filter((f) => selectedSet.has(f.id));
     }
+    if (gridFilter === 'error') {
+      const errorSet = new Set(errorIds);
+      return frames.filter((f) => errorSet.has(f.id));
+    }
     return frames;
-  }, [frames, gridFilter, selectedIds]);
+  }, [errorIds, frames, gridFilter, selectedIds]);
 
   const exportItems: ExportFrameItem[] = useMemo(
     () =>
       selectedFrames.map((frame, idx) => ({
         frame,
+        blob: annotatedAssets[frame.id]?.blob ?? frame.blob,
         caption: captions[frame.id] ?? '',
         order: idx + 1,
+        isError: errorIds.includes(frame.id),
       })),
-    [selectedFrames, captions]
+    [annotatedAssets, captions, errorIds, selectedFrames]
   );
 
   const runExport = async (kind: 'zip' | 'xlsx' | 'docx') => {
@@ -511,6 +633,19 @@ export default function StudioPage() {
                     >
                       {t.studio.toolbar.tabSelected} ({selectedIds.length})
                     </button>
+                    {errorIds.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => setGridFilter('error')}
+                        className={`rounded-lg px-3 py-1 text-xs font-semibold transition-colors ${
+                          gridFilter === 'error'
+                            ? 'bg-rose-600 text-white'
+                            : 'text-rose-600 dark:text-rose-400 hover:bg-rose-500/10'
+                        }`}
+                      >
+                        {t.studio.toolbar.tabError} ({errorIds.length})
+                      </button>
+                    )}
                   </div>
 
                   <div className="flex flex-wrap items-center gap-2">
@@ -571,7 +706,9 @@ export default function StudioPage() {
                   <FrameGrid
                     frames={visibleGridFrames}
                     selectedIds={selectedIds}
+                    errorIds={errorIds}
                     captions={captions}
+                    annotatedUrls={annotatedUrls}
                     thumbMinWidth={thumbMinWidth}
                     onToggleSelect={toggleSelect}
                     onZoom={(frameId) => {
@@ -579,7 +716,10 @@ export default function StudioPage() {
                       if (idx >= 0) setLightboxIdx(idx);
                     }}
                     onDownloadSingle={(frame) =>
-                      triggerBlobDownload(frame.blob, frame.filename)
+                      triggerBlobDownload(
+                        annotatedAssets[frame.id]?.blob ?? frame.blob,
+                        frame.filename
+                      )
                     }
                   />
                 ) : !isExtracting ? (
@@ -604,13 +744,16 @@ export default function StudioPage() {
               <div className="lg:col-span-5 xl:col-span-4">
                 <SequenceExportRail
                   selectedFrames={selectedFrames}
+                  errorIds={errorIds}
                   captions={captions}
+                  annotatedUrls={annotatedUrls}
                   documentTitle={documentTitle}
                   setDocumentTitle={setDocumentTitle}
                   exportingKind={exportingKind}
                   onUpdateCaption={handleUpdateCaption}
                   onReorder={handleReorder}
                   onRemove={(id) => toggleSelect(id)}
+                  onToggleError={toggleError}
                   onClearAll={handleClearSelection}
                   onSortByTimestamp={handleSortByTimestamp}
                   onZoom={(frameId) => {
@@ -633,13 +776,21 @@ export default function StudioPage() {
           frames={frames}
           currentIdx={lightboxIdx}
           selectedIds={selectedIds}
+          errorIds={errorIds}
           captions={captions}
+          annotatedUrls={annotatedUrls}
+          annotationsById={annotationsById}
           onClose={() => setLightboxIdx(-1)}
           onNavigate={(idx) => setLightboxIdx(idx)}
           onToggleSelect={toggleSelect}
+          onToggleError={toggleError}
           onUpdateCaption={handleUpdateCaption}
+          onSaveAnnotations={handleSaveAnnotations}
           onDownloadSingle={(frame) =>
-            triggerBlobDownload(frame.blob, frame.filename)
+            triggerBlobDownload(
+              annotatedAssets[frame.id]?.blob ?? frame.blob,
+              frame.filename
+            )
           }
         />
       )}
